@@ -74,6 +74,81 @@ Sources (Données/)                    Orchestration            Restitution
 
 ---
 
+## 3 bis. Schéma en étoile détaillé — 4 faits × 6 dimensions / Detailed star schema
+
+> **Lecture du schéma / how to read** : chaque **table de fait** (rectangle plein) porte
+> les **mesures** (montants, puissances…) ; chaque **dimension** (ellipse) porte les
+> **descripteurs** (qui, quand, où, quoi). Les flèches = les jointures par clé.
+
+```
+                              ┌──────────────────────┐
+               ┌──────────────│   dim_date           │◄──────────────┐
+               │              │ clé : jour           │               │
+               │              │ annee, mois, semaine │               │
+               │              │ jour_semaine, weekend│               │
+               │              └──────────▲───────────┘               │
+               │                         │                           │
+   jour_achat  │                         │ jour                      │ jour
+               │                         │                           │
+┌──────────────┴─────────┐   ┌──────────┴───────────┐   ┌──────────┴──────────┐
+│   fact_commande        │   │  fact_trades         │   │ fact_foyer_jour     │
+│ 99 441 commandes       │   │ 1 222 553 transactions│  │ 1 foyer × 4 ans     │
+│ montants, délais,      │   │ symboles, quantités, │   │ puissances,         │
+│ is_late, review_score  │   │ valeurs usd/eur/brl  │   │ sous-compteurs kWh  │
+└──────────▲─────────────┘   └──────────────────────┘   └─────────────────────┘
+           │ customer_id
+┌──────────┴─────────────┐                  ┌──────────────────────┐
+│   dim_client           │                  │  dim_pays            │
+│ 99 441 clients         │                  │  clé : pays          │
+│ ville, état, zip       │                  │  nom_pays            │
+└────────────────────────┘                  └──────────▲───────────┘
+                                                       │ pays
+                                          ┌────────────┴───────────┐
+                                          │ fact_energie_jour      │
+                                          │ 5 pays × ~2 100 jours  │
+                                          │ charge MW, prix,       │
+                                          │ solaire, éolien        │
+                                          └────────────────────────┘
+
+  Dimensions complémentaires (univers e-commerce, explorables via les tables Silver) :
+  ┌───────────────┐  ┌───────────────┐  ┌────────────────────┐
+  │ dim_produit   │  │ dim_vendeur   │  │ dim_geographie     │
+  │ product_id    │  │ seller_id     │  │ zip_code_prefix    │
+  │ catégorie,    │  │ ville, état   │  │ lat/lng, ville,    │
+  │ dimensions…   │  │               │  │ état               │
+  └───────────────┘  └───────────────┘  └────────────────────┘
+```
+
+### Tableau des jointures / join map
+
+| Fait | Dimension | Clé de jointure | Cardinalité | Usage |
+|---|---|---|---|---|
+| `fact_commande` | `dim_date` | `jour_achat = jour` | N:1 | analyse CA par période |
+| `fact_commande` | `dim_client` | `customer_id` | N:1 | profils clients, géographie |
+| `fact_trades` | `dim_date` | `trade_date = jour` | N:1 | volumes de marché par période |
+| `fact_energie_jour` | `dim_date` | `jour` | N:1 | consommation dans le temps |
+| `fact_energie_jour` | `dim_pays` | `pays` | N:1 | comparaison des pays |
+| `fact_foyer_jour` | `dim_date` | `jour` | N:1 | consommation du foyer |
+
+### Points de lecture / reading notes
+
+1. **`dim_date` est la dimension pivot** : les **4 tables de faits** s'y rattachent —
+   elle permet de filtrer toute l'analyse par période (année, trimestre, weekend…).
+   *The date dimension is the pivot: all 4 fact tables join to it.*
+2. **Chaque fait couvre un univers métier** : ventes (`fact_commande`), marchés
+   (`fact_trades`), énergie nationale (`fact_energie_jour`), foyer connecté
+   (`fact_foyer_jour`) — ils ne se joignent pas entre eux (unités différentes) mais se
+   **comparent par la date**.
+3. **`dim_produit`, `dim_vendeur`, `dim_geographie`** décrivent l'univers e-commerce ;
+   `fact_commande` étant au **grain commande**, leur exploitation détaillée passe par les
+   tables Silver (ex. : le CA par catégorie vient de `ml_forecast_ca`, construit sur le
+   grain item ⋈ produit).
+4. **Multi-devises** : `fact_trades` porte ses conversions en colonnes (`valeur_usd`,
+   `valeur_eur`, `valeur_brl`) obtenues par jointure avec les taux FX — pas de dimension
+   devise (choix de simplicité documenté).
+
+---
+
 ## 4. Données / Data
 
 | Source | Volume | Usage |
