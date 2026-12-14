@@ -116,12 +116,21 @@ SELECT 'IOT' AS famille, serie, jour, yhat, yhat_bas, yhat_haut, 'kWh/MW' AS uni
 -- WHY: 3 separate metrics tables (delays/CA/IoT); this view consolidates them to
 --      monitor model DRIFT over time.
 -- ----------------------------------------------------------------------------
-CREATE OR REPLACE VIEW gold.vue_pbi_modeles AS
-SELECT run_ts, 'retards' AS modele, serie, wape_test_pct AS wape, mae_test AS mae
-  FROM gold.ml_forecast_ca_metriques
-UNION ALL
+-- DROP avant CREATE : CREATE OR REPLACE refuse de renommer les colonnes d'une vue
+-- existante (wape -> wape_test_pct) ; on recree proprement.
+-- DROP before CREATE: CREATE OR REPLACE refuses to rename columns of an existing
+-- view (wape -> wape_test_pct); we recreate cleanly.
+DROP VIEW IF EXISTS gold.vue_pbi_modeles;
+CREATE VIEW gold.vue_pbi_modeles AS
 SELECT run_ts, 'iot' AS modele, serie, wape_test_pct, mae_test
   FROM gold.ml_forecast_iot_metriques
+UNION ALL
+-- Les metriques CA sont celles des previsions Prophet (modele 'forecast_ca') ;
+-- le libelle 'retards' etait errone (corrige le 25/11/2026 apres recette Power BI).
+-- CA metrics are the Prophet forecast ones ('forecast_ca'); the 'retards' label was
+-- wrong (fixed on 25/11/2026 after Power BI review).
+SELECT run_ts, 'forecast_ca' AS modele, serie, wape_test_pct, mae_test
+  FROM gold.ml_forecast_ca_metriques
 UNION ALL
 -- Les métriques XGBoost n'ont ni wape ni mae (classification) -> NULL explicites.
 -- XGBoost metrics have neither wape nor mae (classification) -> explicit NULLs.

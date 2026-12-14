@@ -99,8 +99,8 @@ bug racine du 18/11) ; règle A14 ajoutée (scores hors bornes → NULL) ; table
 
 | # | Étape | Livrable | Statut |
 |---|---|---|---|
-| 5.1 | Tests d'intégration complets | rejeu depuis zéro sur machine neuve (procédure `docs/04`) | 📋 |
-| 5.2 | Rapport technique final | `docs/05_rapport_final.md` (architecture, décisions, résultats, limites) | 📋 |
+| 5.1 | Tests d'intégration complets | rejeu depuis zéro sur machine neuve (procédure `docs/04`) | ❌ **annulé** (décision du 10/12/2026 : présentation en local, sauvegardes `sauvegardes/` jugées suffisantes) |
+| 5.2 | Rapport technique final | `docs/05_rapport_final.md` (architecture, décisions, résultats, limites) | 🔄 **en cours** |
 | 5.3 | Guide d'utilisation & formation | `docs/04_guide_installation.md` + guide Power BI pour les métiers | 📋 |
 | 5.4 | Insights automatiques (reporté de la Phase 3) | `ml/insights.py` (variations atypiques, résumés) | 📋 optionnel |
 | 5.5 | Présentation de soutenance | slides + démo live (CSV → dashboard) | 📋 |
