@@ -168,12 +168,69 @@ chacune associée à une **règle de correction traçable** (A1-A14, B1-B8).
 
 ## 5. Pipeline et qualité / Pipeline and quality
 
-- **Ingestion** : `bronze_ingest.py` (CSV → Parquet daté), API REST archivées en JSON
-- **Transformation** : 4 jobs Silver (21 règles), 1 job de jeux enrichis, 1 job Gold
-- **Orchestration** : 5 DAGs Airflow (Bronze ⏸, Silver, Gold, Qualité, ML hebdomadaire)
-- **Qualité** : `checks.py` — 6 familles de contrôles (unicité, complétude, validité,
-  intégrité, fraîcheur, cohérence), persistés dans `dq.dq_checks`, alimentant la page
-  « Monitoring qualité » de Power BI
+### 5.1 Ingestion et couche Bronze
+
+- `bronze_ingest.py` : CSV → **Parquet partitionné par date** (`_load_date`), avec
+  colonnes techniques (`_ingestion_ts`, `_source_file`, `_record_hash`)
+- API REST (météo, taux de change) : chaque réponse **archivée telle quelle** en JSON
+  daté (principe d'immutabilité — règle B5)
+- **Aucun calcul en Bronze** : la couche est une copie fidèle de la source (règle A10)
+
+### 5.2 Transformation Silver — les 22 règles de correction
+
+> Chaque anomalie de l'audit (`docs/01`) est associée à une règle traçable,
+> implémentée dans les jobs Silver et référencée par son identifiant dans le code.
+
+**Règles A1-A14 — e-commerce (Olist + Cymbal)** :
+
+| Règle | Problème mesuré | Correction | Spécificité |
+|---|---|---|---|
+| A1 | 2 catégories sans traduction anglaise | `LEFT JOIN` + `COALESCE` (nom portugais en secours) | ne jamais perdre une ligne faute de traduction |
+| A2 | 610 produits sans catégorie | catégorie = `'inconnu'` | distinguer « inconnu » de NULL |
+| A3 | 4 produits avec poids = 0 | → `NULL` + `_dq_flag='poids_invalide'` | signaler, pas inventer |
+| A4 | 814 avis dupliqués | dédup (garder le plus récent) | arbitrer par la fraîcheur |
+| A5 | 160 commandes sans approbation | `NULL` + `is_approved = false` | feature explicite plutôt que suppression |
+| A6 | 2 965 commandes sans livraison | conservé (statuts légitimes) ; KPIs sur `delivered` uniquement | ne pas biaiser les KPIs |
+| A7 | Géoloc hors Brésil + codes postaux multi-points | moyenne par code postal + *bounding box* | grain : 1 ligne = 1 code postal |
+| A8 | `payment_value = 0` | conservé (cas « avoir ») + contrôle DQ | comprendre le métier avant de supprimer |
+| A9 | BOM UTF-8 dans un CSV | lecture `utf-8-sig` systématique | piège d'encodage invisible |
+| A10 | 🔴 tout en texte dans les CSV | typage explicite (`to_timestamp`, `cast`) | Bronze = brut, Silver = vérité typée |
+| A11 | 9 `TradeReportID` dupliqués | dédup (garder `SendingTime` le plus récent) | idem A4 pour les marchés |
+| A12 | `MaturityDate` dérivée artificielle (+60 s) | conservée mais exclue des analyses | remplie ≠ fiable |
+| A13 | 5 colonnes constantes (0 variabilité) | écartées du Gold | gain de place sans perte |
+| A14 | 3 scores impossibles (0, 90) | → `NULL` + `_dq_flag='score_invalide'` | ajoutée lors du rejeu |
+
+**Règles B1-B8 — IoT & API** :
+
+| Règle | Problème mesuré | Correction | Spécificité |
+|---|---|---|---|
+| B1 | OPSD : trous ponctuels (44-104 h) | interpolation sur 2 points max, sinon `NULL` + flag | au-delà, on inventerait de la donnée |
+| B2 | OPSD : 300 colonnes surdimensionnées | sous-ensemble utile (DE, FR, BE, NL, AT) | le dimensionnement est une règle de qualité |
+| B3 | FX : 136 jours ouvrés sur 190 | **forward-fill** des dernières valeurs | règle standard de marché |
+| B4 | Météo : aucune anomalie (791/791) | aucune correction | documenter le cas conforme |
+| B5 | API : instantanés non reproductibles | archive datée de chaque réponse (immutabilité) | on rejoue l'archive, on ne re-appelle jamais |
+| B6 | 🔴 UCI : format piègeux (`;`, virgule décimale, `?`) | reader Spark dédié (`sep`, `decimal`, `dateFormat`, `nullValue`) | vérifié sur échantillon |
+| B7 | UCI : 25 979 lignes entièrement vides | exclusion + flag — **interpolation refusée** | trop de trous consécutifs pour interpoler |
+| B8 | UCI : 2 M de lignes à la résolution minute | agrégations `iot_foyer_1h` / `_1j` | granularité choisie par usage |
+
+**Fil conducteur des 22 règles** : ① ne jamais **inventer** (faux → `NULL` + drapeau) ;
+② ne jamais **perdre** (exclusions toujours signalées) ; ③ tout est **traçable**
+(identifiant de règle présent dans le code, l'audit et le dictionnaire).
+
+### 5.3 Qualité des données
+
+- `data_quality/checks.py` : **41 contrôles automatisés**, 6 familles :
+  **unicité** (doublons), **complétude** (vides), **validité** (bornes, formats),
+  **intégrité** (clés orphelines), **fraîcheur** (dates), **cohérence** (règles métier)
+- Résultats persistés dans `dq.dq_checks` (1 ligne = 1 contrôle daté), exportés en
+  PostgreSQL → page « Monitoring qualité » de Power BI (jauge, barres par couche)
+- État actuel : **41 / 41 contrôles verts** (taux de réussite historique : 95,05 %)
+
+### 5.4 Orchestration
+
+5 DAGs Airflow : `dag_01_ingest_bronze` (⏸ pause documentée), `dag_04_silver_transform`,
+`dag_05_gold_build`, `dag_06_data_quality`, `dag_07_ml_train` (hebdomadaire) —
+avec retries, contrôles de fumée PostgreSQL et règle `max_active_runs=1`.
 
 **Point de méthode** : chaque action du projet est documentée **Pourquoi → Comment →
 Vérification → équivalent à la main**, en **français et anglais**, pour être reproductible
