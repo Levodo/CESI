@@ -326,6 +326,15 @@
    "level": 2
   },
   {
+   "type": "image",
+   "path": "C:/Users/Administrateur/Desktop/CESI/Stage_S7/CIDSEC_CONST/rapport_stage/figures/fig1_architecture.png",
+   "width_mm": 160
+  },
+  {
+   "type": "paragraph",
+   "text": "Source : travail personnel — architecture de la plateforme réalisée."
+  },
+  {
    "type": "paragraph",
    "text": "Le projet consiste à construire une plateforme data de bout en bout, à partir de six sources de données publiques représentatives des cas d'usage d'une entreprise de services financiers :"
   },
@@ -554,6 +563,15 @@
    "level": 2
   },
   {
+   "type": "image",
+   "path": "C:/Users/Administrateur/Desktop/CESI/Stage_S7/CIDSEC_CONST/rapport_stage/figures/fig2_etoile.png",
+   "width_mm": 160
+  },
+  {
+   "type": "paragraph",
+   "text": "Source : travail personnel — modèle en étoile de la couche Gold."
+  },
+  {
    "type": "paragraph",
    "text": "La couche Gold repose sur un schéma en étoile classique : les tables de faits (fact_commande — 99 441 commandes ; fact_trades — 1 222 553 transactions ; fact_energie_jour ; fact_foyer_jour) portent les mesures, décrites par six dimensions (dim_date, dim_client, dim_produit, dim_vendeur, dim_geographie, dim_pays). La dimension date est la colonne vertébrale : les quatre tables de faits s'y rattachent, ce qui permet de croiser l'ensemble des analyses sur une période donnée."
   },
@@ -561,6 +579,15 @@
    "type": "heading",
    "text": "3.4 Le pipeline de traitement",
    "level": 2
+  },
+  {
+   "type": "image",
+   "path": "C:/Users/Administrateur/Desktop/CESI/Stage_S7/CIDSEC_CONST/rapport_stage/figures/fig3_pipeline.png",
+   "width_mm": 160
+  },
+  {
+   "type": "paragraph",
+   "text": "Source : travail personnel — flux Medallion et règle de lecture des snapshots."
   },
   {
    "type": "paragraph",
@@ -583,6 +610,15 @@
    "type": "heading",
    "text": "3.6 Le Machine Learning",
    "level": 2
+  },
+  {
+   "type": "image",
+   "path": "C:/Users/Administrateur/Desktop/CESI/Stage_S7/CIDSEC_CONST/rapport_stage/figures/fig4_ml.png",
+   "width_mm": 160
+  },
+  {
+   "type": "paragraph",
+   "text": "Source : travail personnel — meilleurs scores des 3 modèles entraînés."
   },
   {
    "type": "paragraph",

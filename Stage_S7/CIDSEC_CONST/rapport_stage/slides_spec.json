@@ -1,0 +1,261 @@
+{
+ "slide_size": "16:9",
+ "slides": [
+  {
+   "layout": "title",
+   "title": "Plateforme data Medallion, analytique et prédictive",
+   "subtitle": "Stage de fin d'études — CIDSEC Consulting (Luxembourg)\nBertrand EFOGO LEVODO · CESI Campus de Nanterre · 2026-2027",
+   "notes": "Bonjour, je suis Bertrand EFOGO LEVODO, étudiant ingénieur au CESI Campus de Nanterre. J'ai effectué mon stage de fin d'études chez CIDSEC Consulting au Luxembourg, de septembre 2026 à février 2027, sur la conception et l'industrialisation d'une plateforme data complète. Je vais vous présenter ce projet en 15 minutes, suivies d'une démonstration en direct."
+  },
+  {
+   "layout": "title_content",
+   "title": "Plan de la présentation",
+   "bullets": [
+    "1. L'entreprise et le contexte",
+    "2. Le sujet : problématique et objectifs",
+    "3. Les données : 6 sources, ~5 millions de lignes",
+    "4. L'architecture : le modèle Medallion",
+    "5. La qualité des données : 22 règles, 41 contrôles",
+    "6. Le Machine Learning : 3 modèles entraînés",
+    "7. La restitution : Power BI",
+    "8. Bilan, compétences et perspectives",
+    "9. Démonstration en direct"
+   ],
+   "notes": "Voici le plan : je partirai du contexte et du sujet, puis je présenterai les données, l'architecture, la qualité, le machine learning et la restitution. Je terminerai par le bilan et une démonstration en direct de la plateforme."
+  },
+  {
+   "layout": "title_content",
+   "title": "1. L'entreprise et le contexte",
+   "bullets": [
+    "CIDSEC Consulting — Helmsange (Luxembourg)",
+    "Cabinet de conseil : services financiers, conformité, donnée",
+    "Luxembourg = place financière européenne majeure",
+    "Exigences fortes : fiabilité, traçabilité, conformité réglementaire",
+    "Encadrant : M. Guy NGONGANG BADJIO"
+   ],
+   "notes": "CIDSEC Consulting est un cabinet de conseil luxembourgeois qui accompagne des institutions financières. Le Luxembourg impose des exigences élevées de fiabilité de la donnée — contexte idéal pour un projet de plateforme data fiable et traçable."
+  },
+  {
+   "layout": "title_content",
+   "title": "2. Le sujet : problématique et objectifs",
+   "bullets": [
+    {
+     "text": "Problématique : comment transformer des données brutes hétérogènes et imparfaites en un socle décisionnel fiable, industrialisé et prédictif ?",
+     "bold": true
+    },
+    "Auditer et fiabiliser les sources (anomalies, règles de correction)",
+    "Construire un pipeline reproductible et orchestré",
+    "Garantir la qualité par des contrôles automatisés",
+    "Développer des modèles prédictifs évalués rigoureusement",
+    "Restituer aux métiers : tableau de bord Power BI",
+    "Documenter pour la reprise par l'équipe"
+   ],
+   "notes": "La problématique centrale : transformer de la donnée brute, hétérogène et imparfaite, en un socle décisionnel fiable et exploitable, avec de la valeur prédictive. Six objectifs contractuels, tous atteints."
+  },
+  {
+   "layout": "title_content",
+   "title": "3. Les données : 6 sources, ~5 millions de lignes",
+   "bullets": [
+    "E-commerce (Olist) : 99 441 commandes, clients, produits, avis",
+    "Marchés financiers (Cymbal) : 1 222 553 transactions",
+    "IoT énergie (UCI) : 2 M de mesures d'un foyer (minute par minute)",
+    "IoT national (OPSD) : 5 pays européens, charge électrique",
+    "API météo (Open-Meteo) : 792 jours",
+    "API taux de change (Frankfurter) : 136 jours ouvrés",
+    "Audit initial : 22 anomalies métier identifiées"
+   ],
+   "notes": "Six sources publiques représentatives des cas d'usage financiers : transactions, marchés, capteurs IoT et API externes. Un audit complet a identifié 22 anomalies métier — doublons, formats piègeux, valeurs impossibles, trous temporels."
+  },
+  {
+   "layout": "title_content",
+   "title": "4. L'architecture : le modèle Medallion",
+   "images": [
+    {
+     "path": "C:/Users/Administrateur/Desktop/CESI/Stage_S7/CIDSEC_CONST/rapport_stage/figures/fig1_architecture.png",
+     "left": 0.6,
+     "top": 1.4,
+     "width": 8.8
+    }
+   ],
+   "notes": "L'architecture organise les données en trois couches : Bronze (copie brute datée), Silver (nettoyé et typé — c'est la couche vérité), Gold (agrégats métier en schéma en étoile). Le tout est conteneurisé sous Docker (13 services) et orchestré par Airflow."
+  },
+  {
+   "layout": "title_content",
+   "title": "Le schéma en étoile de la couche Gold",
+   "images": [
+    {
+     "path": "C:/Users/Administrateur/Desktop/CESI/Stage_S7/CIDSEC_CONST/rapport_stage/figures/fig2_etoile.png",
+     "left": 0.6,
+     "top": 1.4,
+     "width": 8.8
+    }
+   ],
+   "notes": "La couche Gold repose sur un schéma en étoile classique : 4 tables de faits — commandes, transactions de marché, énergie nationale, foyer connecté — décrites par 6 dimensions. La dimension DATE est la colonne vertébrale : les 4 faits s'y rattachent, ce qui permet toutes les analyses par période."
+  },
+  {
+   "layout": "title_content",
+   "title": "5. La qualité des données",
+   "bullets": [
+    "22 règles de correction tracées (A1-A14, B1-B8)",
+    {
+     "text": "Principes : ne jamais inventer · ne jamais perdre · tout tracer",
+     "bold": true
+    },
+    "41 contrôles automatisés à chaque exécution",
+    "6 familles : unicité, complétude, validité, intégrité, fraîcheur, cohérence",
+    "Résultats persistés et affichés en direct dans Power BI",
+    "État actuel : 41/41 contrôles verts"
+   ],
+   "notes": "La qualité est le cœur du projet. Chaque anomalie de l'audit a sa règle de correction, identifiée et documentée. Trois principes : ne jamais inventer de donnée (ce qui est faux devient NULL avec un drapeau), ne jamais perdre de donnée silencieusement, tout tracer. 41 contrôles automatisés vérifient le tout à chaque exécution."
+  },
+  {
+   "layout": "title_content",
+   "title": "Le pipeline de traitement",
+   "images": [
+    {
+     "path": "C:/Users/Administrateur/Desktop/CESI/Stage_S7/CIDSEC_CONST/rapport_stage/figures/fig3_pipeline.png",
+     "left": 0.6,
+     "top": 1.5,
+     "width": 8.8
+    }
+   ],
+   "bullets": [
+    "Jobs PySpark documentés (Pourquoi / Comment / Vérification — FR/EN)",
+    "Règle clé : la Silver ne consomme que le dernier état de la source"
+   ],
+   "notes": "Le pipeline est constitué de jobs PySpark documentés en français et anglais, reproductibles à la main. Une règle clé, issue d'un bug rencontré : la couche Silver ne consomme que le dernier état de chaque source — mélanger les historiques faisait s'effondrer les déduplications."
+  },
+  {
+   "layout": "title_content",
+   "title": "6. Le Machine Learning : méthodologie",
+   "bullets": [
+    "3 modèles : classification (XGBoost) + prévisions (Prophet)",
+    "Découpe train/test (30 jours de test)",
+    "Comparaison à 2 baselines (veille, saisonnière)",
+    "Métrique de référence : WAPE (robuste aux faibles volumes)",
+    "Green Book des colonnes : exclusions anti-fuites et anti-colinéarité",
+    "Ré-entraînement hebdomadaire automatisé (Airflow)"
+   ],
+   "notes": "Une méthodologie rigoureuse : découpe train/test, comparaison systématique à des baselines simples — un modèle n'a de valeur que s'il fait mieux que 'demain = aujourd'hui'. Green Book : on exclut les colonnes qui 'trahiraient' la réponse (dates de livraison, notes clients)."
+  },
+  {
+   "layout": "title_content",
+   "title": "Les résultats des 3 modèles",
+   "images": [
+    {
+     "path": "C:/Users/Administrateur/Desktop/CESI/Stage_S7/CIDSEC_CONST/rapport_stage/figures/fig4_ml.png",
+     "left": 0.9,
+     "top": 1.4,
+     "width": 8.2
+    }
+   ],
+   "tables": [
+    {
+     "rows": [
+      [
+       "Modèle",
+       "Résultat",
+       "Valeur métier"
+      ],
+      [
+       "Retards (XGBoost)",
+       "AUC 0,73 · rappel 62 %",
+       "2 retards sur 3 anticipés"
+      ],
+      [
+       "CA 90 jours (Prophet)",
+       "WAPE 36 %",
+       "baseline battue de 20-30 %"
+      ],
+      [
+       "IoT national (Prophet)",
+       "WAPE 1,6 à 3,8 %",
+       "4/4 baselines battues"
+      ]
+     ]
+    }
+   ],
+   "notes": "Résultats : AUC de 0,73 sur la prédiction des retards — les facteurs dominants sont la saisonnalité, la météo et le fret. Sur l'énergie nationale, le modèle atteint un WAPE de 1,6 à 3,8 % : la demande électrique est très prévisible. Ces résultats sont reproductibles et suivis dans le temps."
+  },
+  {
+   "layout": "title_content",
+   "title": "7. La restitution : Power BI",
+   "bullets": [
+    "Rapport à 6 pages connecté à PostgreSQL",
+    "Synthèse (CA 15,84 M R$, 99 441 commandes, retard 8 %)",
+    "Ventes & catégories · Trades & marchés · Énergie & IoT",
+    "Prévisions ML (courbes + intervalles d'incertitude)",
+    "Monitoring qualité (jauge santé des données)",
+    "Construction documentée pas-à-pas pour l'équipe"
+   ],
+   "notes": "Le rapport Power BI à 6 pages est la porte d'entrée des métiers : indicateurs clés, courbes de prévision avec leur incertitude, et la santé des données en direct. Tout est documenté pour être reconstruit par un membre de l'équipe."
+  },
+  {
+   "layout": "title_content",
+   "title": "Enjeux rencontrés et leçons",
+   "bullets": [
+    "Bug racine : mélange de snapshots → règle 'dernier état uniquement'",
+    "Orchestration : limite de tâches simultanées (SIGTERM) → max_active_runs",
+    "Métriques : MAPE peu fiable sur faibles volumes → WAPE de référence",
+    "Connexion Power BI : SSL → voie ODBC (DSN)",
+    {
+     "text": "Leçon : documenter chaque décision, mesurer plutôt qu'affirmer",
+     "bold": true
+    }
+   ],
+   "notes": "Ce projet m'a appris la valeur de la méthode : un bug racine identifié est devenu une règle d'architecture documentée ; chaque difficulté rencontrée a été transformée en leçon tracée. C'est ce qui rend la plateforme repriseable."
+  },
+  {
+   "layout": "title_content",
+   "title": "8. Bilan et compétences",
+   "bullets": [
+    "Data engineering : Medallion, étoile, qualité, ingestion multi-sources",
+    "Big data : Spark, HDFS, Hive · Industrialisation : Docker, Airflow",
+    "Machine Learning : XGBoost, Prophet, méthodologie d'évaluation",
+    "BI : Power BI (DAX, connecteurs) · Python, SQL, Git",
+    "Transversales : rigueur documentaire, résolution de problèmes, autonomie",
+    "Phase ML livrée avec 1 mois d'avance"
+   ],
+   "notes": "Sur le plan technique, une montée en compétences complète : du data engineering au machine learning en passant par l'industrialisation. Sur le plan transversal : rigueur, résolution de problèmes complexes, autonomie sur 5 mois."
+  },
+  {
+   "layout": "title_content",
+   "title": "Perspectives d'évolution",
+   "bullets": [
+    "Passage au temps réel (flux Kafka sur l'ingestion)",
+    "ML étendu : détection d'anomalies sur les marchés, scoring client",
+    "Migration cloud : cluster managé (Kubernetes)",
+    "Self-service BI : formation des métiers, catalogue de données"
+   ],
+   "notes": "Plusieurs évolutions naturelles : le temps réel, l'enrichissement du machine learning, la montée en charge cloud, et l'autonomie des métiers sur la donnée."
+  },
+  {
+   "layout": "title_content",
+   "title": "Conclusion",
+   "bullets": [
+    {
+     "text": "Objectifs contractuels atteints — plateforme opérationnelle et validée",
+     "bold": true
+    },
+    "Pipeline complet exécuté avec succès (41/41 contrôles verts)",
+    "3 modèles prédictifs entraînés et évalués",
+    "Restitution métier : rapport Power BI 6 pages",
+    "Documentation complète : reprise possible par l'équipe",
+    "Merci de votre attention — place à la démonstration !"
+   ],
+   "notes": "Pour conclure : les objectifs sont atteints, la plateforme est opérationnelle et validée. Ce projet m'a appris que la donnée n'est fiable que si le processus qui la produit l'est lui-même. Je vous remercie et je vous propose maintenant une démonstration en direct."
+  },
+  {
+   "layout": "title_content",
+   "title": "Annexe — comptages de référence (preuves)",
+   "bullets": [
+    "gold.fact_commande = 99 441 · gold.fact_trades = 1 222 553",
+    "CA total = 15 843 553 R$ · Prévisions 90 j = 1 994 731 R$",
+    "Qualité : 41 contrôles / 0 échec · 5 vues Power BI testées",
+    "Sauvegarde PostgreSQL : 298 Mo + comptages versionnés",
+    "Code complet : github.com/Levodo/CESI"
+   ],
+   "notes": "Slide de secours : les comptages de référence qui prouvent la validité du pipeline, vérifiables en base. Le code complet est versionné sur GitHub."
+  }
+ ]
+}
