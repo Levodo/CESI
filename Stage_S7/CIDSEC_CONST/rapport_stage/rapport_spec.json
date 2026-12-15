@@ -1,0 +1,853 @@
+{
+ "page": {
+  "width_mm": 210,
+  "height_mm": 297,
+  "margins_mm": {
+   "top": 25,
+   "bottom": 25,
+   "left": 25,
+   "right": 20
+  }
+ },
+ "header": "EFOGO LEVODO Bertrand — Rapport de stage — CIDSEC Consulting",
+ "footer_page_numbers": true,
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "RAPPORT DE STAGE DE FIN D'ÉTUDES",
+   "level": 1
+  },
+  {
+   "type": "paragraph",
+   "text": "« Conception et industrialisation d'une plateforme data Medallion, analytique et prédictive »"
+  },
+  {
+   "type": "paragraph",
+   "text": ""
+  },
+  {
+   "type": "paragraph",
+   "text": "Bertrand EFOGO LEVODO"
+  },
+  {
+   "type": "paragraph",
+   "text": "Étudiant ingénieur — CESI Campus de Nanterre"
+  },
+  {
+   "type": "paragraph",
+   "text": "Année universitaire 2026 – 2027"
+  },
+  {
+   "type": "paragraph",
+   "text": ""
+  },
+  {
+   "type": "paragraph",
+   "text": "Entreprise d'accueil : CIDSEC CONSULTING"
+  },
+  {
+   "type": "paragraph",
+   "text": "8B Rue des Pommiers — L-7258 Helmsange (Luxembourg)"
+  },
+  {
+   "type": "paragraph",
+   "text": "Période : du 21 septembre 2026 au 12 février 2027"
+  },
+  {
+   "type": "page_break"
+  },
+  {
+   "type": "heading",
+   "text": "Page d'identité",
+   "level": 1
+  },
+  {
+   "type": "table",
+   "header": [
+    "Rubrique",
+    "Informations"
+   ],
+   "rows": [
+    [
+     "Étudiant",
+     "EFOGO LEVODO Dieudonné-Bertrand"
+    ],
+    [
+     "Formation",
+     "Cycle Ingénieur Informatique — CESI Campus de Nanterre"
+    ],
+    [
+     "Type de stage",
+     "Stage de fin d'études (septembre 2026 → février 2027)"
+    ],
+    [
+     "Entreprise d'accueil",
+     "CIDSEC CONSULTING — 8B Rue des Pommiers, L-7258 Helmsange (Luxembourg)"
+    ],
+    [
+     "Représentant légal / Encadrant de stage",
+     "Monsieur Guy NGONGANG BADJIO"
+    ],
+    [
+     "Enseignant référent CESI",
+     "Monsieur Mohamed BELGACEM"
+    ],
+    [
+     "Responsable CESI",
+     "Célia GUILLOTEAU (convention signée le 17/09/2026)"
+    ],
+    [
+     "Sujet",
+     "Conception et industrialisation d'une plateforme data Medallion, analytique et prédictive"
+    ]
+   ],
+   "style": "Light Grid Accent 1",
+   "header_bold": true
+  },
+  {
+   "type": "page_break"
+  },
+  {
+   "type": "heading",
+   "text": "Remerciements",
+   "level": 1
+  },
+  {
+   "type": "paragraph",
+   "text": "Je tiens tout d'abord à exprimer ma profonde gratitude à Monsieur Guy NGONGANG BADJIO, encadrant de stage chez CIDSEC Consulting, pour la confiance qu'il m'a accordée en me confiant ce projet ambitieux. Sa disponibilité, son expertise du secteur financier et ses conseils avisés ont été des atouts précieux tout au long de cette expérience de plus de quatre mois."
+  },
+  {
+   "type": "paragraph",
+   "text": "Je remercie chaleureusement l'ensemble de l'équipe de CIDSEC Consulting pour son accueil et pour les échanges techniques qui ont nourri ma réflexion sur les enjeux de la donnée dans le secteur financier luxembourgeois."
+  },
+  {
+   "type": "paragraph",
+   "text": "Mes remerciements vont également à Monsieur Mohamed BELGACEM, enseignant référent au CESI Campus de Nanterre, pour son suivi régulier et ses conseils méthodologiques tout au long de cette période, ainsi qu'à Madame Célia GUILLOTEAU pour le suivi administratif de la convention de stage."
+  },
+  {
+   "type": "paragraph",
+   "text": "Enfin, je remercie ma famille et mes proches pour leur soutien constant durant cette dernière année de formation, ainsi que l'ensemble des enseignants du CESI qui m'ont transmis les compétences techniques et humaines ayant rendu ce projet possible."
+  },
+  {
+   "type": "page_break"
+  },
+  {
+   "type": "heading",
+   "text": "Résumé",
+   "level": 1
+  },
+  {
+   "type": "paragraph",
+   "text": "Ce rapport présente le projet réalisé lors du stage de fin d'études effectué chez CIDSEC Consulting (Luxembourg) de septembre 2026 à février 2027 : la conception et l'industrialisation d'une plateforme data complète, de l'ingestion de données brutes jusqu'à la restitution décisionnelle et prédictive."
+  },
+  {
+   "type": "paragraph",
+   "text": "À partir de six sources de données hétérogènes (e-commerce, marchés financiers, télémétrie énergétique, API REST — environ 5 millions de lignes), un pipeline de traitement a été construit selon l'architecture Medallion (Bronze, Silver, Gold), conteneurisé sous Docker et orchestré par Apache Airflow. Une attention particulière a été portée à la qualité des données : un audit initial a recensé 22 anomalies métier, traitées par autant de règles de correction tracées, et 41 contrôles qualité automatisés vérifient la fiabilité des données à chaque exécution."
+  },
+  {
+   "type": "paragraph",
+   "text": "La couche Gold, organisée en schéma en étoile (6 dimensions, 4 tables de faits), alimente un rapport Power BI à 6 pages et trois modèles de Machine Learning : prédiction des retards de livraison (XGBoost, AUC 0,73), prévision du chiffre d'affaires à 90 jours (Prophet) et prévision de consommation électrique (Prophet, WAPE de 1,6 à 3,8 % sur les séries nationales)."
+  },
+  {
+   "type": "paragraph",
+   "text": "Mots-clés : pipeline de données, architecture Medallion, qualité des données, Spark, Airflow, Docker, Machine Learning, Power BI."
+  },
+  {
+   "type": "page_break"
+  },
+  {
+   "type": "heading",
+   "text": "Abstract",
+   "level": 1
+  },
+  {
+   "type": "paragraph",
+   "text": "This report presents the end-of-studies internship project carried out at CIDSEC Consulting (Luxembourg) from September 2026 to February 2027: the design and industrialization of a complete data platform, from raw data ingestion to decision-making and predictive dashboards."
+  },
+  {
+   "type": "paragraph",
+   "text": "From six heterogeneous data sources (e-commerce, financial markets, energy telemetry, REST APIs — about 5 million rows), a processing pipeline was built using the Medallion architecture (Bronze, Silver, Gold), containerized with Docker and orchestrated by Apache Airflow. Special attention was paid to data quality: an initial audit identified 22 business anomalies, handled by as many documented correction rules, and 41 automated quality checks verify data reliability at every run."
+  },
+  {
+   "type": "paragraph",
+   "text": "The Gold layer, organized as a star schema (6 dimensions, 4 fact tables), feeds a 6-page Power BI report and three machine learning models: delivery delay prediction (XGBoost, AUC 0.73), 90-day revenue forecasting (Prophet) and power consumption forecasting (Prophet, WAPE from 1.6 to 3.8 % on national series)."
+  },
+  {
+   "type": "paragraph",
+   "text": "Keywords: data pipeline, Medallion architecture, data quality, Spark, Airflow, Docker, Machine Learning, Power BI."
+  },
+  {
+   "type": "page_break"
+  },
+  {
+   "type": "heading",
+   "text": "Glossaire",
+   "level": 1
+  },
+  {
+   "type": "table",
+   "header": [
+    "Terme",
+    "Définition"
+   ],
+   "rows": [
+    [
+     "API REST",
+     "Interface de programmation interrogée par requêtes HTTP (ici : météo, taux de change)"
+    ],
+    [
+     "Architecture Medallion",
+     "Organisation des données en 3 couches : Bronze (brut), Silver (nettoyé), Gold (agrégé métier)"
+    ],
+    [
+     "AUC",
+     "Aire sous la courbe ROC — mesure de la qualité d'un modèle de classification (0,5 = aléatoire, 1 = parfait)"
+    ],
+    [
+     "Bronze",
+     "Couche de stockage des copies brutes et datées des sources"
+    ],
+    [
+     "DAG",
+     "Directed Acgraph — ensemble de tâches orchestrées par Airflow"
+    ],
+    [
+     "DAX",
+     "Langage de formules de Power BI (Data Analysis Expressions)"
+    ],
+    [
+     "Déduplication",
+     "Suppression des lignes en double dans un jeu de données"
+    ],
+    [
+     "DSN",
+     "Data Source Name — connexion ODBC enregistrée sur le poste"
+    ],
+    [
+     "ETL / ELT",
+     "Extract-Transform-Load — processus d'intégration de données"
+    ],
+    [
+     "Fait / Dimension",
+     "Table de mesures (fait) décrite par des attributs (dimensions) dans un schéma en étoile"
+    ],
+    [
+     "Gold",
+     "Couche finale : tableaux de bord, indicateurs et prévisions"
+    ],
+    [
+     "HDFS",
+     "Hadoop Distributed File System — système de fichiers distribué"
+    ],
+    [
+     "Hive",
+     "Couche SQL au-dessus de HDFS pour interroger les données stockées"
+    ],
+    [
+     "IoT",
+     "Internet of Things — objets connectés produisant des mesures (ici : compteurs électriques)"
+    ],
+    [
+     "MAPE / WAPE",
+     "Métriques d'erreur de prévision (en %) — le WAPE est plus robuste aux faibles volumes"
+    ],
+    [
+     "Parquet",
+     "Format de stockage colonne optimisé pour l'analyse"
+    ],
+    [
+     "Prophet",
+     "Bibliothèque de prévision de séries temporelles (Meta)"
+    ],
+    [
+     "Silver",
+     "Couche intermédiaire : données nettoyées, typées, contrôlées"
+    ],
+    [
+     "Spark",
+     "Moteur de calcul distribué pour le traitement de gros volumes"
+    ],
+    [
+     "XGBoost",
+     "Algorithme d'arbres de décision boostés pour la prédiction"
+    ]
+   ],
+   "style": "Light Grid Accent 1",
+   "header_bold": true
+  },
+  {
+   "type": "page_break"
+  },
+  {
+   "type": "heading",
+   "text": "Sommaire",
+   "level": 1
+  },
+  {
+   "type": "toc"
+  },
+  {
+   "type": "page_break"
+  },
+  {
+   "type": "heading",
+   "text": "1. Introduction",
+   "level": 1
+  },
+  {
+   "type": "heading",
+   "text": "1.1 Amorce et présentation du stage",
+   "level": 2
+  },
+  {
+   "type": "paragraph",
+   "text": "Les entreprises génèrent aujourd'hui des volumes de données sans précédent : transactions commerciales, mesures de capteurs, données de marché, interactions clients. Cette richesse ne devient une valeur qu'à condition d'être fiable, structurée et exploitable — trois qualités rarement réunies dans les données brutes. L'ingénierie des données (data engineering) est précisément cette discipline qui transforme une matière première hétérogène en patrimoine décisionnel de confiance."
+  },
+  {
+   "type": "paragraph",
+   "text": "C'est dans ce contexte que j'ai effectué mon stage de fin d'études chez CIDSEC Consulting, cabinet luxembourgeois spécialisé dans les services financiers et la donnée. Le stage, d'une durée de près de cinq mois (septembre 2026 – février 2027), m'a été confié le projet de conception et d'industrialisation d'une plateforme data complète : depuis l'ingestion de sources de données variées jusqu'à la restitution par tableaux de bord et modèles prédictifs."
+  },
+  {
+   "type": "heading",
+   "text": "1.2 Descriptif de l'entreprise",
+   "level": 2
+  },
+  {
+   "type": "paragraph",
+   "text": "CIDSEC Consulting est un cabinet de conseil établi à Helmsange (Luxembourg), au cœur d'un écosystème financier européen majeur. Le cabinet accompagne ses clients — institutions financières, sociétés de gestion, acteurs du patrimoine — dans la structuration de leurs systèmes d'information, leur conformité réglementaire et leur exploitation de la donnée."
+  },
+  {
+   "type": "paragraph",
+   "text": "Le Luxembourg, place financière de premier plan, impose des exigences élevées en matière de fiabilité de la donnée, de traçabilité et de conformité (reporting réglementaire, lutte anti-blanchiment, gestion du risque). C'est dans cet environnement exigeant que le projet de plateforme data prend tout son sens : offrir un socle de données fiable, audité et exploitable, capable de supporter l'analyse comme la prédiction."
+  },
+  {
+   "type": "heading",
+   "text": "1.3 Présentation du projet",
+   "level": 2
+  },
+  {
+   "type": "paragraph",
+   "text": "Le projet consiste à construire une plateforme data de bout en bout, à partir de six sources de données publiques représentatives des cas d'usage d'une entreprise de services financiers :"
+  },
+  {
+   "type": "bullet_list",
+   "items": [
+    "données e-commerce (99 441 commandes, clients, produits, avis) — simulation d'un système ERP/CRM ;",
+    "données de marché (1 222 553 transactions financières multi-devises) — simulation d'un système d'investissement ;",
+    "télémétrie énergétique (2 millions de mesures d'un foyer + charges nationales de 5 pays européens) — données IoT ;",
+    "deux API REST (météo et taux de change) — intégration de données externes en temps réel."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "La plateforme repose sur l'architecture Medallion (Bronze, Silver, Gold), est conteneurisée sous Docker (13 services : HDFS, Hive, Spark, PostgreSQL, Airflow) et orchestrée par Apache Airflow. Elle intègre un module de qualité des données (41 contrôles automatisés), trois modèles de Machine Learning et un rapport Power BI à 6 pages."
+  },
+  {
+   "type": "heading",
+   "text": "1.4 Problématique et objectifs du rapport",
+   "level": 2
+  },
+  {
+   "type": "paragraph",
+   "runs": [
+    {
+     "text": "Problématique : "
+    },
+    {
+     "text": "comment transformer des données brutes hétérogènes, volumineuses et imparfaites en un socle décisionnel fiable, industrialisé et exploitable par les métiers, tout en y intégrant de la valeur prédictive ?",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "Les objectifs fixés par le sujet contractuel étaient les suivants :"
+  },
+  {
+   "type": "numbered_list",
+   "items": [
+    "Auditer et fiabiliser des sources de données variées (identification des anomalies, règles de correction) ;",
+    "Construire un pipeline de traitement reproductible et orchestré selon l'architecture Medallion ;",
+    "Garantir la qualité des données par des contrôles automatisés et traçables ;",
+    "Développer des modèles de Machine Learning (classification et prévision) évalués rigoureusement ;",
+    "Restituer les résultats aux métiers par un tableau de bord interactif (Power BI) ;",
+    "Documenter l'ensemble pour permettre sa reprise par un membre débutant de l'équipe."
+   ]
+  },
+  {
+   "type": "page_break"
+  },
+  {
+   "type": "heading",
+   "text": "2. L'environnement",
+   "level": 1
+  },
+  {
+   "type": "heading",
+   "text": "2.1 Le secteur de la donnée dans la finance",
+   "level": 2
+  },
+  {
+   "type": "paragraph",
+   "text": "Le secteur financier est l'un des plus gros producteurs et consommateurs de données : transactions, positions de marché, données clients, référentiels produits. La réglementation (Bâle, MiFID, GDPR) impose une traçabilité complète et une qualité irréprochable de ces données — les erreurs de reporting coûtent cher, tant financièrement qu'en réputation."
+  },
+  {
+   "type": "paragraph",
+   "text": "Dans ce contexte, les cabinets comme CIDSEC Consulting accompagnent la montée en maturité data de leurs clients : structuration des entrepôts, qualité, tableaux de bord, et de plus en plus, analytique prédictive."
+  },
+  {
+   "type": "heading",
+   "text": "2.2 L'écosystème technique open source",
+   "level": 2
+  },
+  {
+   "type": "paragraph",
+   "text": "La plateforme repose exclusivement sur des technologies open source, choix justifié par la maîtrise des coûts, la pérennité et la richesse de l'écosystème :"
+  },
+  {
+   "type": "table",
+   "header": [
+    "Composant",
+    "Technologie",
+    "Rôle dans le projet"
+   ],
+   "rows": [
+    [
+     "Stockage distribué",
+     "HDFS (Hadoop)",
+     "Lac de données daté (couche Bronze)"
+    ],
+    [
+     "Catalogue SQL",
+     "Hive",
+     "Tables SQL au-dessus de HDFS (Silver, Gold)"
+    ],
+    [
+     "Calcul distribué",
+     "Apache Spark (PySpark)",
+     "Jobs de transformation et d'agrégation"
+    ],
+    [
+     "Bases de données",
+     "PostgreSQL",
+     "Couche de service : source unique de Power BI"
+    ],
+    [
+     "Orchestration",
+     "Apache Airflow",
+     "Planification et supervision des traitements (5 DAGs)"
+    ],
+    [
+     "Conteneurs",
+     "Docker / Docker Compose",
+     "Reproductibilité de la plateforme (13 services)"
+    ],
+    [
+     "Machine Learning",
+     "XGBoost, Prophet, scikit-learn",
+     "Classification et prévisions"
+    ],
+    [
+     "Restitution",
+     "Power BI Desktop",
+     "Tableau de bord métier à 6 pages"
+    ]
+   ],
+   "style": "Light Grid Accent 1",
+   "header_bold": true
+  },
+  {
+   "type": "heading",
+   "text": "2.3 Les enjeux du projet",
+   "level": 2
+  },
+  {
+   "type": "paragraph",
+   "text": "Trois enjeux structuraient le projet : la fiabilité (des données contrôlées à chaque exécution), la reproductibilité (un pipeline rejouable à la main comme par orchestration) et la pédagogie (chaque décision documentée pour être comprise et reprise par l'équipe). Ces enjeux ont guidé l'ensemble des choix présentés dans la partie suivante."
+  },
+  {
+   "type": "page_break"
+  },
+  {
+   "type": "heading",
+   "text": "3. Analyse et organisation",
+   "level": 1
+  },
+  {
+   "type": "heading",
+   "text": "3.1 Audit et analyse des données",
+   "level": 2
+  },
+  {
+   "type": "paragraph",
+   "text": "La première étape du projet a consisté en un audit complet des six sources de données, réalisé par un script de profiling automatisé produisant un rapport de référence (docs/01_rapport_audit_donnees.md). Résultat : environ 5 millions de lignes analysées et 22 anomalies métier recensées, regroupées en deux familles — A1 à A14 pour l'e-commerce et les marchés, B1 à B8 pour l'IoT et les API."
+  },
+  {
+   "type": "paragraph",
+   "text": "Exemples représentatifs des anomalies rencontrées :"
+  },
+  {
+   "type": "table",
+   "header": [
+    "Anomalie",
+    "Mesure",
+    "Traitement"
+   ],
+   "rows": [
+    [
+     "A10 — typage",
+     "Tous les CSV = texte (dates, montants)",
+     "Typage explicite en Silver (aucun calcul en Bronze)"
+    ],
+    [
+     "A4 — doublons",
+     "814 avis clients en double",
+     "Déduplication (conservation du plus récent)"
+    ],
+    [
+     "A6 — valeurs manquantes",
+     "2 965 commandes sans livraison",
+     "Conservées (légitime) — KPIs limités aux livrées"
+    ],
+    [
+     "A10/B6 — formats piègeux",
+     "BOM UTF-8, séparateur ';', virgule décimale",
+     "Readers adaptés, vérifiés sur échantillon"
+    ],
+    [
+     "B7 — trous IoT",
+     "25 979 lignes entièrement vides",
+     "Exclusion signalée (interpolation refusée)"
+    ]
+   ],
+   "style": "Light Grid Accent 1",
+   "header_bold": true
+  },
+  {
+   "type": "paragraph",
+   "text": "Le fil conducteur de ces corrections : ne jamais inventer de donnée (ce qui est faux devient NULL avec un drapeau), ne jamais perdre de donnée silencieusement (toute exclusion est signalée), et tout tracer (chaque règle porte un identifiant référencé dans le code)."
+  },
+  {
+   "type": "heading",
+   "text": "3.2 Choix de l'architecture : le modèle Medallion",
+   "level": 2
+  },
+  {
+   "type": "paragraph",
+   "text": "L'architecture retenue organise les données en trois couches :"
+  },
+  {
+   "type": "bullet_list",
+   "items": [
+    "Bronze : copies brutes datées des sources (Parquet partitionné) — principe d'immutabilité : on conserve tout, sans transformation ;",
+    "Silver : données nettoyées, typées et contrôlées — c'est la couche « vérité » du système (22 règles de correction) ;",
+    "Gold : agrégats métier — schéma en étoile (6 dimensions, 4 tables de faits), indicateurs et modèles prédictifs — exportés vers PostgreSQL."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "Ce choix a été comparé à une architecture à deux niveaux (brut/consommé) : le niveau Silver intermédiaire s'est révélé indispensable pour isoler les corrections métier et garantir que la couche Gold reste pure de tout traitement de nettoyage."
+  },
+  {
+   "type": "heading",
+   "text": "3.3 Le schéma en étoile",
+   "level": 2
+  },
+  {
+   "type": "paragraph",
+   "text": "La couche Gold repose sur un schéma en étoile classique : les tables de faits (fact_commande — 99 441 commandes ; fact_trades — 1 222 553 transactions ; fact_energie_jour ; fact_foyer_jour) portent les mesures, décrites par six dimensions (dim_date, dim_client, dim_produit, dim_vendeur, dim_geographie, dim_pays). La dimension date est la colonne vertébrale : les quatre tables de faits s'y rattachent, ce qui permet de croiser l'ensemble des analyses sur une période donnée."
+  },
+  {
+   "type": "heading",
+   "text": "3.4 Le pipeline de traitement",
+   "level": 2
+  },
+  {
+   "type": "paragraph",
+   "text": "Le pipeline est constitué de jobs PySpark documentés (structure « Pourquoi / Comment / Vérification » en français et anglais) : bronze_ingest (ingestion CSV/API vers Parquet daté), quatre jobs Silver (olist, cymbal, iot, api), un job de jeux enrichis multi-sources (commandes ⋈ météo, trades ⋈ taux de change), un job Gold (schéma en étoile + export JDBC vers PostgreSQL)."
+  },
+  {
+   "type": "paragraph",
+   "text": "Un enseignement majeur de l'industrialisation : la consommation des sources doit se faire sur le dernier état uniquement (read_latest_snapshot) — mélanger les snapshots historiques, y compris ceux issus d'écritures interrompues, faisait s'effondrer les déduplications. Cette règle, issue d'un bug racine identifié lors des tests, est aujourd'hui documentée et systématique."
+  },
+  {
+   "type": "heading",
+   "text": "3.5 La qualité des données",
+   "level": 2
+  },
+  {
+   "type": "paragraph",
+   "text": "Un module de qualité (data_quality/checks.py) exécute 41 contrôles automatisés répartis en six familles : unicité (doublons), complétude (valeurs vides), validité (bornes, formats), intégrité (clés orphelines), fraîcheur (dates), cohérence (règles métier). Chaque contrôle est daté et persisté (table dq.dq_checks) — le tableau de bord Power BI affiche en direct le taux de réussite par couche."
+  },
+  {
+   "type": "heading",
+   "text": "3.6 Le Machine Learning",
+   "level": 2
+  },
+  {
+   "type": "paragraph",
+   "text": "Trois modèles ont été développés, entraînés et évalués selon une méthodologie rigoureuse (découpe train/test, comparaison à deux baselines, métrique WAPE de référence, Green Book des colonnes exploitables) :"
+  },
+  {
+   "type": "table",
+   "header": [
+    "Modèle",
+    "Algorithme",
+    "Métrique",
+    "Résultat"
+   ],
+   "rows": [
+    [
+     "Prédiction des retards de livraison",
+     "XGBoost (classification)",
+     "AUC",
+     "0,73 — facteurs : saisonnalité, météo, fret"
+    ],
+    [
+     "Prévision du CA par catégories",
+     "Prophet (séries temporelles)",
+     "WAPE",
+     "36 % sur les grandes catégories (baseline battue de 20-30 %)"
+    ],
+    [
+     "Prévision de consommation électrique",
+     "Prophet",
+     "WAPE",
+     "1,6 à 3,8 % sur les séries nationales — 4/4 baselines battues"
+    ]
+   ],
+   "style": "Light Grid Accent 1",
+   "header_bold": true
+  },
+  {
+   "type": "paragraph",
+   "text": "Le modèle de prédiction des retards apporte une valeur métier directe : au moment de la commande, il identifie les commandes à risque (rappel de 62 %), la météo et la saisonnalité étant les facteurs dominants — résultat cohérent avec l'analyse exploratoire."
+  },
+  {
+   "type": "heading",
+   "text": "3.7 La restitution : Power BI",
+   "level": 2
+  },
+  {
+   "type": "paragraph",
+   "text": "Le rapport Power BI à 6 pages (Synthèse, Ventes & catégories, Trades & marchés, Énergie & IoT, Prévisions ML, Monitoring qualité) est connecté à PostgreSQL via un DSN ODBC. Il présente les indicateurs clés (CA de 15,84 M R$, 99 441 commandes, taux de retard de 8 %), les courbes de prévision avec leur intervalle d'incertitude, et la santé des données (jauge de qualité à 95 %)."
+  },
+  {
+   "type": "heading",
+   "text": "3.8 Organisation, méthodes et planning",
+   "level": 2
+  },
+  {
+   "type": "paragraph",
+   "text": "Le projet s'est déroulé en 6 phases sur 5 mois, avec une méthodologie agile légère : sprints de travail, livrables contractuels à dates fixes (audit au 20/10, pipeline au 15/11, ML au 20/12, BI au 20/01), et une documentation continue. La phase ML a été livrée avec un mois d'avance. Le versionnage Git/GitHub a assuré la traçabilité de chaque étape (journal de réalisation daté dans docs/03_plan_projet.md)."
+  },
+  {
+   "type": "page_break"
+  },
+  {
+   "type": "heading",
+   "text": "4. Bilan du stage",
+   "level": 1
+  },
+  {
+   "type": "heading",
+   "text": "4.1 Compétences techniques développées",
+   "level": 2
+  },
+  {
+   "type": "bullet_list",
+   "items": [
+    "Data engineering : architecture Medallion, modélisation en étoile, ingestion multi-sources (CSV, API REST, IoT), qualité des données ;",
+    "Big data : Spark/PySpark (jobs distribués), HDFS, Hive (catalogue SQL) ;",
+    "Industrialisation : Docker/Docker Compose (13 services), orchestration Airflow (DAGs, retries, contrôles de fumée), exports JDBC ;",
+    "Machine Learning : classification (XGBoost), séries temporelles (Prophet), méthodologie d'évaluation (baselines, WAPE, anti-fuites) ;",
+    "Business Intelligence : Power BI (modèle relationnel, DAX, connecteurs ODBC) ;",
+    "Langages et outils : Python, SQL, Git/GitHub, documentation technique bilingue."
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "4.2 Compétences transversales développées",
+   "level": 2
+  },
+  {
+   "type": "bullet_list",
+   "items": [
+    "Rigueur documentaire : chaque décision est justifiée, tracée et reproductible à la main ;",
+    "Résolution de problèmes complexes : diagnostic de bugs racines (mélange de snapshots, coupures réseau Docker, concurrence d'orchestration) avec méthode et persévérance ;",
+    "Communication technique : vulgarisation des concepts data pour des interlocuteurs non techniques ;",
+    "Autonomie et gestion de projet : planification sur 5 mois, respect des livrables, arbitrages documentés ;",
+    "Honnêteté intellectuelle : annonce systématique des échecs, limites assumées, résultats mesurés plutôt qu'affirmés."
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "4.3 Perspectives d'évolution",
+   "level": 2
+  },
+  {
+   "type": "paragraph",
+   "text": "Plusieurs évolutions naturelles se dégagent du travail accompli :"
+  },
+  {
+   "type": "numbered_list",
+   "items": [
+    "Passage au temps réel : brancher un flux Kafka sur l'ingestion (l'architecture Medallion s'y prête naturellement) ;",
+    "Enrichissement du Machine Learning : détection d'anomalies sur les transactions de marché, scoring client (analyse RFM) ;",
+    "Migration cloud : déploiement des conteneurs sur un cluster managé (Kubernetes) pour la scalabilité ;",
+    "Self-service BI : formation des métiers, catalogue de données pour l'exploration autonome."
+   ]
+  },
+  {
+   "type": "page_break"
+  },
+  {
+   "type": "heading",
+   "text": "5. Conclusion",
+   "level": 1
+  },
+  {
+   "type": "paragraph",
+   "text": "Ce stage de fin d'études chez CIDSEC Consulting a représenté une expérience formatrice à plusieurs titres : conduire un projet data d'envergure de bout en bout, de l'audit des sources jusqu'au tableau de bord métier, dans un contexte professionnel exigeant."
+  },
+  {
+   "type": "paragraph",
+   "text": "Les objectifs contractuels ont été atteints : la plateforme Medallion est opérationnelle et validée (pipeline complet exécuté avec succès, 41 contrôles qualité verts), trois modèles de Machine Learning sont entraînés et évalués (AUC de 0,73 sur la prédiction des retards, WAPE de 1,6 % sur les prévisions de consommation nationale), et le rapport Power BI restitue l'ensemble aux métiers. La phase ML a été livrée avec un mois d'avance sur le planning."
+  },
+  {
+   "type": "paragraph",
+   "text": "Au-delà des résultats techniques, ce projet m'a appris la valeur de la méthode : documenter chaque décision, mesurer plutôt qu'affirmer, annoncer les difficultés au lieu de les masquer. La donnée n'est fiable que si le processus qui la produit l'est lui-même."
+  },
+  {
+   "type": "paragraph",
+   "text": "Je retiens également l'importance de la dimension humaine : une plateforme data n'a de valeur que si elle est comprise et adoptée par ceux qui l'utilisent — d'où l'effort constant de documentation pédagogique tout au long du projet."
+  },
+  {
+   "type": "page_break"
+  },
+  {
+   "type": "heading",
+   "text": "6. Références bibliographiques",
+   "level": 1
+  },
+  {
+   "type": "bullet_list",
+   "items": [
+    "Apache Spark Documentation — https://spark.apache.org/docs/latest/",
+    "Apache Airflow Documentation — https://airflow.apache.org/docs/",
+    "The Apache Software Foundation — Hive, Hadoop HDFS documentation",
+    "Prophet: Forecasting at scale (Taylor & Letham, 2018) — Facebook Research",
+    "XGBoost: A Scalable Tree Boosting System (Chen & Guestrin, 2016)",
+    "Kimball, R. & Ross, M. — The Data Warehouse Toolkit (modélisation en étoile)",
+    "Databricks — Delta Architecture / Medallion Architecture documentation",
+    "Microsoft — Power BI Documentation (DAX, connecteurs ODBC)",
+    "Kaggle Datasets — Olist E-Commerce, Cymbal Investments Trade Capture",
+    "UCI Machine Learning Repository — Household Electric Power Consumption",
+    "Open Power System Data (OPSD) — time series library",
+    "Open-Meteo & Frankfurter APIs — documentations publiques"
+   ]
+  },
+  {
+   "type": "page_break"
+  },
+  {
+   "type": "heading",
+   "text": "7. Liste des figures",
+   "level": 1
+  },
+  {
+   "type": "table",
+   "header": [
+    "N°",
+    "Figure"
+   ],
+   "rows": [
+    [
+     "1",
+     "Architecture générale de la plateforme (sources → orchestration → restitution)"
+    ],
+    [
+     "2",
+     "Schéma en étoile de la couche Gold (4 faits × 6 dimensions)"
+    ],
+    [
+     "3",
+     "Flux de traitement Medallion (Bronze, Silver, Gold)"
+    ],
+    [
+     "4",
+     "Orchestration Airflow des DAGs (dag_01 à dag_07)"
+    ],
+    [
+     "5",
+     "Interface du rapport Power BI — page Synthèse"
+    ],
+    [
+     "6",
+     "Interface du rapport Power BI — page Prévisions ML"
+    ],
+    [
+     "7",
+     "Interface du rapport Power BI — page Monitoring qualité"
+    ],
+    [
+     "8",
+     "Importance des variables du modèle de prédiction des retards"
+    ]
+   ],
+   "style": "Light Grid Accent 1",
+   "header_bold": true
+  },
+  {
+   "type": "page_break"
+  },
+  {
+   "type": "heading",
+   "text": "8. Annexes",
+   "level": 1
+  },
+  {
+   "type": "table",
+   "header": [
+    "Annexe",
+    "Contenu"
+   ],
+   "rows": [
+    [
+     "Annexe A",
+     "Schéma de conteneurisation Docker (13 services, ports et volumes)"
+    ],
+    [
+     "Annexe B",
+     "Liste des 22 règles de correction Silver (A1-A14, B1-B8)"
+    ],
+    [
+     "Annexe C",
+     "Comptages de référence du pipeline (preuves de validation)"
+    ],
+    [
+     "Annexe D",
+     "Extrait de code commenté — job Silver (structure Pourquoi/Comment/Vérification)"
+    ],
+    [
+     "Annexe E",
+     "Captures d'écran du rapport Power BI (6 pages)"
+    ],
+    [
+     "Annexe F",
+     "Guide de construction du rapport Power BI (docs/07_powerbi_guide.md)"
+    ],
+    [
+     "Annexe G",
+     "Journal de réalisation daté (docs/03_plan_projet.md)"
+    ],
+    [
+     "Annexe H",
+     "Rapport technique final (docs/05_rapport_final.md)"
+    ]
+   ],
+   "style": "Light Grid Accent 1",
+   "header_bold": true
+  }
+ ]
+}
